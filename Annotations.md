@@ -16,7 +16,7 @@ function foo() {
   return true;
 }
 ```
-In the example bellow, the docblock is not giving extra information about the function like the type of return value, but not the docblock inside the function.
+In the example bellow, the docblock is giving extra information about the function like the type of return value, but not the docblock inside the function.
 
 # Attached to AST nodes
 
@@ -68,6 +68,7 @@ The valid annotations syntax are :
    * @params boolean $name Some information text
    * @return array<string>
    * @return map<string, SomeClass>
+   * @author Ioan CHIRIAC <me@domain.com>
    * @throws Exception
    * @deprecated
    * @table('tableName', true)
@@ -86,6 +87,9 @@ The valid annotations syntax are :
    *   "object": { "inner": true },
    *   "list": [1, 2, 3]
    * })
+   * <node>
+   * Some inner multi line content
+   * </node>
    */
 ```
 
@@ -113,7 +117,53 @@ When a parse error occurs, there is 2 options, ignore them, or trigger an error.
 If the syntax is good, an AST node will be added, if it's not, then the annotation will be considered as text.
 
 ```php
-<?php // @todo add some samples / use cases here
+<?php 
+  /**
+   * Some description text
+   * and an email@domain.com ...
+   * @enabled  @public
+   * but @flagKo
+   * @flag:ko
+   */
+  $var = 1;
+```
+
+The resulting AST should be like this :
+
+```php
+<?php
+  ['doc', [
+    ['text', 'Some description text'],
+    ['text', 'and an email@domain.com ...'],
+    ['property', 'enabled', true],
+    ['property', 'public', true],
+    ['text', 'but @flagKo'],
+    ['text', '@flag:ko']
+  ], ...]
+```
+
+# AST nodes 
+
+The doc block will contain the following nodes :
+
+* text : `offset 1` will contains all line texts
+* property: `offset 1` will contain the property name, and next each word will be stored on an individual offset - `@return type Some extra information`
+* tag: `offset 1` will contain the tag name, `offset 2` will contain each property, and `offset 3` the node inner contents - `<node attr="value">Inner Contents</node>`
+
+```
+// @todo to continued
+```
+
+# Constants
+
+```
+// @todo to continued
+```
+
+# Grammar
+
+```
+// @todo to continued
 ```
 
 # Readings :
