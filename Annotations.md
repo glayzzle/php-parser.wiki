@@ -147,8 +147,46 @@ The resulting AST should be like this :
 The doc block will contain the following nodes :
 
 * text : `offset 1` will contains all line texts
-* property: `offset 1` will contain the property name, and next each word will be stored on an individual offset - `@return type Some extra information`
+```php
+<?php
+  /** Hello World */
+  ['doc', [
+    ['text', 'Hello World']
+  ], ...]
+```
+* property: `offset 1` will contain the property name, and next each word will be stored on an individual offset
+```php
+<?php
+  /**
+   * @deprecated
+   * @throws Exception
+   * @return boolean Returns false if can't process
+   */
+  ['doc', [
+    ['property', 'deprecated'],
+    ['property', 'throws', 'Exception'],
+    ['property', 'return', 'boolean', 'Returns', 'false', 'if' ...]
+  ], ...]
+```
 * tag: `offset 1` will contain the tag name, `offset 2` will contain each property, and `offset 3` the node inner contents - `<node attr="value">Inner Contents</node>`
+```php
+<?php
+  /**
+   * <code lang="php" bugfix>
+   * if (true) return false;
+   * </code>
+   */
+  ['doc', [
+    [
+      'tag', 
+      'code', 
+      [
+        ['lang', 'php'], ['bugfix']
+      ], 
+      'if (true) return false;'
+    ],
+  ], ...]
+```
 
 ```
 // @todo to continued
