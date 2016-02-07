@@ -149,11 +149,17 @@ The doc block will contain the following nodes :
 * text : `offset 1` will contains all line texts
 ```php
 <?php
-  /** Hello World */
+  /** 
+   * Hello World
+   * Second line
+   */
   ['doc', [
-    ['text', 'Hello World']
+    ['text', 'Hello World'],
+    ['text', 'Second line']
   ], ...]
 ```
+> NOTE : Each empty line will be ignored
+
 * property: `offset 1` will contain the property name, and next each word will be stored on an individual offset
 ```php
 <?php
@@ -168,7 +174,8 @@ The doc block will contain the following nodes :
     ['property', 'return', 'boolean', 'Returns', 'false', 'if' ...]
   ], ...]
 ```
-* tag: `offset 1` will contain the tag name, `offset 2` will contain each property, and `offset 3` the node inner contents - `<node attr="value">Inner Contents</node>`
+
+* tag: `offset 1` will contain the tag name, `offset 2` will contain each property, and `offset 3` the node inner contents 
 ```php
 <?php
   /**
@@ -188,15 +195,39 @@ The doc block will contain the following nodes :
   ], ...]
 ```
 
-```
-// @todo to continued
+* method : `offset 1` will contain the function name, and `offset 2` will contain an array with each argument
+```php
+<?php
+  /**
+   * @method(option1, option2)
+   * @multi(
+   *  line1,
+   *  line2
+   * )
+   */
+  ['doc', [
+    ['method', ['option1', 'option2']],
+    ['multi', ['line1', 'line2']] 
+  ], ...]
 ```
 
-# Constants
+# AST Elements
 
+To make things easy by defaut identifiers are stored as strings, but in doc blocks we can also have more complex structures :
+
+* string : a string is a quoted text
+```php
+<?php
+  /**
+   * @method("line1\nline2")
+   */
 ```
-// @todo to continued
-```
+* number: a numeric value
+* generic: a generic definition `array<string>`
+* assign : `property=value`
+* list : `[1, 2, 3]`
+* object : a json like definition `{ property: value }`
+* constant : a constant value like `true`, `null` ...
 
 # Grammar
 
