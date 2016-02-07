@@ -1,4 +1,7 @@
-This parser looks a token ahead, and each function *MUST* consume his token.
+This parser looks a token ahead, and each function *MUST* consume his token. 
+
+
+> NOTE : If you do not consume any token, then it will result in an infinite loop (maybe should handle this with a verification?) and if you don't consume the right tokens, it will result in a parse error.
 
 # Main functions
 
