@@ -199,15 +199,15 @@ The doc block will contain the following nodes :
 ```php
 <?php
   /**
-   * @method(option1, option2)
+   * @name(option1, option2)
    * @multi(
    *  line1,
    *  line2
    * )
    */
   ['doc', [
-    ['method', ['option1', 'option2']],
-    ['multi', ['line1', 'line2']] 
+    ['method', 'name', ['option1', 'option2']],
+    ['method', 'multi', ['line1', 'line2']] 
   ], ...]
 ```
 
@@ -219,21 +219,133 @@ To make things easy by defaut identifiers are stored as strings, but in doc bloc
 ```php
 <?php
   /**
-   * @method("line1\nline2")
+   * @something("line1\nline2")
    */
+  ['doc', [
+    ['method', 'something', [
+      ['string', 'line1\nline2']
+    ]]
+  ], ...]
 ```
 * number: a numeric value
+```php
+<?php
+  /**
+   * @something(123)
+   */
+  ['doc', [
+    ['method', 'something', [
+      ['number', 123]
+    ]]
+  ], ...]
+```
 * generic: a generic definition `array<string>`
+```php
+<?php
+  /**
+   * @something(array<string,object>)
+   */
+  ['doc', [
+    ['method', 'something', [
+      ['generic', 'array', ['string', 'object']]
+    ]]
+  ], ...]
+```
 * assign : `property=value`
+```php
+<?php
+  /**
+   * @Attribute("annotProperty",  type = "SomeAnnotationClass")
+   */
+  ['doc', [
+    ['method', 'Attribute', [
+      ['string', 'annotProperty'],
+      ['assign', 'type', ['string', 'SomeAnnotationClass']]
+    ]]
+  ], ...]
+```
 * list : `[1, 2, 3]`
+```php
+<?php
+  /**
+   * @Target(["METHOD", "PROPERTY"])
+   */
+  ['doc', [
+    ['method', 'Target', [
+      ['list', [
+        ['string', 'METHOD'],
+        ['string', 'PROPERTY']
+      ]]
+    ]]
+  ], ...]
+```
 * object : a json like definition `{ property: value }`
+```php
+<?php
+  /**
+   * @json({
+   *   "key": "value",
+   *   "object": { "inner": true },
+   *   "list": [1, 2, 3]
+   * })
+   */
+  ['doc', [
+    ['method', 'json', [
+      ['object', {
+        'key': ['string', 'value'],
+        'object': ['object', {
+           'inner': ['const', 'true']
+         }],
+        'list': ['list', [
+          ['number', 1], ['number', 2], ['number', 3]
+        ]]
+      }]
+    ]]
+  ], ...]
+```
+
 * constant : a constant value like `true`, `null` ...
-
-# Grammar
-
+```php
+<?php
+  /**
+   * @flag true
+   */
+  ['doc', [
+    ['property', 'flag', ['const', 'true']]
+  ], ...]
 ```
-// @todo to continued
+List of constants (not case sensitive) : true, false, null
+
+# AST Structure
+
+Similar with node positions, annotations nodes are optionnal so they will decorate each documented node :
+
+The `offset 2` of the node is the documentated AST node :
+
+## Sample AST with documentation enabled : 
+
+```js
+['doc', [
+  ['text', 'Function description']
+], [
+  'function', ...
+]]
 ```
+
+## Sample AST with documentation and position enabled : 
+
+```js
+['position', 
+  [3, 2, 20],
+  [5, 2, 50],
+  ['doc', [
+    ['text', 'Function description']
+  ], [
+    'function', ...
+  ]]
+]
+```
+> Note that the position will correspond at the function position, and not at the documentation position which is irrelevant into any code analysis
 
 # Readings :
 
